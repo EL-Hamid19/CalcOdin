@@ -8,48 +8,48 @@ const equal_btn = document.querySelector(".equal");
 const clear_btn = document.querySelector(".clear");
 const display = document.querySelector(".displayBox");
 
-// for (let i in op_arr) {
-//     op_arr[i].addEventListener("click", () => {
-//         if (!operator) {
-//             operator = op_arr[i].textContent;
-//             display.textContent += `${op_arr[i].textContent} `;
-//             firstNumberFlag = true;
-//         } else {
-//             firstNumber = operate(firstNumber,operator,secondNumber);
-//             operator = op_arr[i].textContent;
-//             display.textContent = `${firstNumber} ${operator} `;
-//             secondNumber = '';
-//         }
-//     });
-// }
-// for (let i in number_arr) {
-//     number_arr[i].addEventListener("click", () => {
-//         if (!firstNumber && !secondNumber && !operator) display.textContent = '';
-//         display.textContent += `${number_arr[i].textContent} `;
-//         if (!firstNumberFlag) {
-//             firstNumber += `${number_arr[i].textContent}`;
-//         } else {
-//             secondNumber += `${number_arr[i].textContent}`;
-//         }
-//         console.log(firstNumber);
-//         console.log(secondNumber);
-//     });
-// }
+for (let i in op_arr) {
+    op_arr[i].addEventListener("click", () => {
+        if (!operator) {
+            operator = op_arr[i].textContent;
+            display.textContent += `${op_arr[i].textContent} `;
+            firstNumberFlag = true;
+        } else {
+            firstNumber = operate(firstNumber,operator,secondNumber);
+            operator = op_arr[i].textContent;
+            display.textContent = `${firstNumber} ${operator} `;
+            secondNumber = '';
+        }
+    });
+}
+for (let i in number_arr) {
+    number_arr[i].addEventListener("click", () => {
+        if (!firstNumber && !secondNumber && !operator) display.textContent = '';
+        display.textContent += `${number_arr[i].textContent} `;
+        if (!firstNumberFlag) {
+            firstNumber += `${number_arr[i].textContent}`;
+        } else {
+            secondNumber += `${number_arr[i].textContent}`;
+        }
+        console.log(firstNumber);
+        console.log(secondNumber);
+    });
+}
 
-// equal_btn.addEventListener("click", () => {
-//     display.textContent = ` ${operate(firstNumber,operator,secondNumber)}`;
-//     firstNumberFlag = false;
-//     firstNumber = '';
-//     secondNumber = '';
-//     operator = '';
-// })
-// clear_btn.addEventListener("click", () => {
-//     display.textContent = '';
-//     firstNumberFlag = false;
-//     firstNumber = '';
-//     secondNumber = '';
-//     operator = '';
-// })
+equal_btn.addEventListener("click", () => {
+    display.textContent = ` ${operate(firstNumber,operator,secondNumber)}`;
+    firstNumberFlag = false;
+    firstNumber = '';
+    secondNumber = '';
+    operator = '';
+})
+clear_btn.addEventListener("click", () => {
+    display.textContent = '';
+    firstNumberFlag = false;
+    firstNumber = '';
+    secondNumber = '';
+    operator = '';
+})
 
 function add(a,b) {
     return a+b;
