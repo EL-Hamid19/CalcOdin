@@ -61,7 +61,7 @@ for (let i in op_arr) {
                 return;
             }
             operator = op_arr[i].textContent;
-            display.textContent = ' ' + Number(firstNumber).toLocaleString("en-US") + ` ${operator} `;
+            display.textContent += ` ${operator} `;
             secondNumber = '';
         }
     });
@@ -115,7 +115,7 @@ equal_btn.addEventListener("click", () => {
         }
         if (firstNumber && operator && secondNumber) {
             result = operate(firstNumber, operator, secondNumber);
-            display.textContent = ' ' + Number(firstNumber).toLocaleString("en-US");
+            display.textContent = ' ' + Number(result).toLocaleString("en-US");
             reset();
             firstNumber = `${result}`;
             firstNumberFlag = true;
