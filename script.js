@@ -136,6 +136,7 @@ equal_btn.addEventListener("click", () => {
 
 dot_btn.addEventListener("click", () => {
     if (!firstNumber) return;
+    if (operator && !secondNumber) return;
     if (!operator && !firstNumber.includes('.')) {
         firstNumber += '.';
         display.textContent += '.';
@@ -164,7 +165,7 @@ pi_btn.addEventListener("click" , () => {
 });
 
 fact_btn.addEventListener("click", () => {
-    if (!firstNumber) {
+    if ((!firstNumber || operator) && !secondNumber) {
         return;
     } else if (firstNumber && !operator) {
         firstNumber = `${factorial(firstNumber)}`;
