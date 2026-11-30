@@ -33,6 +33,7 @@ function reset() {
 
 for (let i in op_arr) {
     op_arr[i].addEventListener("click", () => {
+        if (!firstNumber) return;
         if (pi_btn.disabled) {
             pi_btn.disabled = false;
         }
@@ -103,6 +104,7 @@ for (let i in number_arr) {
 }
 
 equal_btn.addEventListener("click", () => {
+    if (!firstNumber) return;
     if (firstNumber && !operator && !secondNumber && !fact_btn.disabled) return;
     equalClicked = true;
     if (fact_btn.disabled) {
@@ -133,6 +135,7 @@ equal_btn.addEventListener("click", () => {
 });
 
 dot_btn.addEventListener("click", () => {
+    if (!firstNumber) return;
     if (!operator && !firstNumber.includes('.')) {
         firstNumber += '.';
         display.textContent += '.';
@@ -144,7 +147,7 @@ dot_btn.addEventListener("click", () => {
 });
 
 clear_btn.addEventListener("click", () => {
-    display.textContent = '0';
+    display.textContent = '';
     reset();
 });
 
