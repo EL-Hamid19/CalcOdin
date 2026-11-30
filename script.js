@@ -182,6 +182,28 @@ percentage_btn.addEventListener('click', () => {
     }
 });
 
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Backspace") {
+        if (display.textContent.at(-2) == ',') {
+            display.textContent = display.textContent.slice(0,-2);
+            commaSeperator = 3;
+            return;
+        }
+        display.textContent = display.textContent.slice(0,-1);
+        if (commaSeperator > 0) {
+            commaSeperator--;
+        }
+        console.log(commaSeperator);
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+  const btn = document.querySelector(`button[data-key="${event.key}"]`);
+  if (btn && !btn.disabled) {
+    btn.click();
+  }
+});
+
 function add(a,b) {
     return a+b;
 }
