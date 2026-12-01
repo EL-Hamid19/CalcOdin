@@ -14,6 +14,8 @@ const dot_btn = document.querySelector(".dot");
 const percentage_btn = document.querySelector(".percentage");
 const pi_btn = document.querySelector(".pi");
 const display = document.querySelector(".displayBox");
+const backspace_btn = document.querySelector(".backspaceBtn");
+const fract_btn = document.querySelector(".fraction");
 const clickEvent = new MouseEvent('click', {
   bubbles: true,
   cancelable: true
@@ -138,6 +140,7 @@ pi_btn.addEventListener("click" , () => {
     }
     pi_btn.disabled = true;
 });
+
 percentage_btn.addEventListener('click', () => {
     if (firstNumber && !operator && !secondNumber) {
         operator = '%';
@@ -157,7 +160,6 @@ document.addEventListener("keydown", (event) => {
         if (commaSeperator > 0) {
             commaSeperator--;
         }
-        console.log(commaSeperator);
     }
 });
 
@@ -167,6 +169,20 @@ document.addEventListener("keydown", (event) => {
     btn.click();
   }
 });
+
+backspace_btn.addEventListener("click", (event) => {
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: "Backspace" }));
+    backspace_btn.blur();
+})
+
+fract_btn.addEventListener("click", () => {
+    if (firstNumber && !operator && !secondNumber) {
+        secondNumber = firstNumber;
+        firstNumber = '1';
+        operator = '\u00F7';
+        equal_btn.dispatchEvent(clickEvent);
+    }
+})
 
 function add(a,b) {
     return a+b;
