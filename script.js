@@ -5,6 +5,7 @@ let result = 0;
 let equalClicked = false;
 let firstNumberFlag = false;
 let fractClicked = false;
+let percentageClicked = false;
 let commaSeperator = 0;
 let commaIndex = 3;
 const op_arr = [...document.querySelectorAll('.op')];
@@ -33,9 +34,10 @@ function reset() {
 
 for (let i in op_arr) {
     op_arr[i].addEventListener("click", () => {
-        if (fractClicked) {
+        if (fractClicked || percentageClicked) {
             clear_btn.dispatchEvent(clickEvent);
             fractClicked = false;
+            percentageClicked = false;
         }
         if (!firstNumber) return;
         if (pi_btn.disabled) {
@@ -78,10 +80,11 @@ for (let i in number_arr) {
             console.log("type an operator first");
             return;
         }
-        if (equalClicked || fractClicked) {
+        if (equalClicked || fractClicked || percentageClicked) {
             clear_btn.dispatchEvent(clickEvent);
             equalClicked = false;
             fractClicked = false;
+            percentageClicked = false;
         }
         if (!firstNumber && !secondNumber && !operator) display.textContent = '';
         if (!firstNumberFlag) {
@@ -118,10 +121,11 @@ equal_btn.addEventListener("click", () => {
 });
 
 dot_btn.addEventListener("click", () => {
-    if (equalClicked || fractClicked) {
+    if (equalClicked || fractClicked || percentageClicked) {
         clear_btn.dispatchEvent(clickEvent);
         equalClicked = false;
-        equalClicked = false;
+        fractClicked = false;
+        percentageClicked = false;
     }
     if (!firstNumber) return;
     if (operator && !secondNumber) return;
@@ -158,6 +162,7 @@ percentage_btn.addEventListener('click', () => {
         secondNumber = '100';
         equal_btn.dispatchEvent(clickEvent);
     }
+    percentageClicked = true;
 });
 
 document.addEventListener("keydown", (event) => {
