@@ -6,13 +6,11 @@ let equalClicked = false;
 let firstNumberFlag = false;
 let commaSeperator = 0;
 let commaIndex = 3;
-let Factorial_memo = {}
 const op_arr = [...document.querySelectorAll('.op')];
 const number_arr = [...document.querySelectorAll('.num')];
 const equal_btn = document.querySelector(".equal");
 const clear_btn = document.querySelector(".clear");
 const dot_btn = document.querySelector(".dot");
-const fact_btn = document.querySelector(".factorial");
 const percentage_btn = document.querySelector(".percentage");
 const pi_btn = document.querySelector(".pi");
 const display = document.querySelector(".displayBox");
@@ -28,7 +26,6 @@ function reset() {
     operator = '';
     commaSeperator = 0;
     pi_btn.disabled = false;
-    fact_btn.disabled = false;
 }
 
 for (let i in op_arr) {
@@ -36,9 +33,6 @@ for (let i in op_arr) {
         if (!firstNumber) return;
         if (pi_btn.disabled) {
             pi_btn.disabled = false;
-        }
-        if (fact_btn.disabled) {
-            fact_btn.disabled = false;
         }
         commaIndex += 3 + commaSeperator;
         commaSeperator = 0;
@@ -54,14 +48,19 @@ for (let i in op_arr) {
                 commaSeperator = 0;
                 return;
             }
-            firstNumber = operate(firstNumber,operator,secondNumber);
+            if (precedence(operator) >= precedence(op_arr[i].textContent)) {
+                firstNumber = operate(firstNumber,operator,secondNumber);
+                operator = op_arr[i].textContent;
+                display.textContent += ` ${operator} `;
+            } else {
+                firstNumber = operate(firstNumber,op_arr[i].textContent,secondNumber);
+                display.textContent += ` ${op_arr[i].textContent} `;
+            }
             if (firstNumber == "Error X_X") {
                 display.textContent = `${firstNumber}`;
                 reset();
                 return;
             }
-            operator = op_arr[i].textContent;
-            display.textContent += ` ${operator} `;
             secondNumber = '';
         }
     });
@@ -69,10 +68,6 @@ for (let i in op_arr) {
 for (let i in number_arr) {
     number_arr[i].addEventListener("click", () => {
         if (pi_btn.disabled && !operator && !firstNumber) {
-            console.log("type an operator first");
-            return;
-        }
-        if (fact_btn.disabled && !operator) {
             console.log("type an operator first");
             return;
         }
@@ -105,28 +100,8 @@ for (let i in number_arr) {
 
 equal_btn.addEventListener("click", () => {
     if (!firstNumber) return;
-    if (firstNumber && !operator && !secondNumber && !fact_btn.disabled) return;
+    if (firstNumber && !operator && !secondNumber) return;
     equalClicked = true;
-    if (fact_btn.disabled) {
-        if (firstNumber == "Not Int") {
-            display.textContent = 'Please Enter an integer number';
-            reset();
-            return;
-        }
-        if (firstNumber && operator && secondNumber) {
-            result = operate(firstNumber, operator, secondNumber);
-            display.textContent = ' ' + Number(result).toLocaleString("en-US");
-            reset();
-            firstNumber = `${result}`;
-            firstNumberFlag = true;
-            return;
-        }
-        display.textContent = ' ' + Number(firstNumber).toLocaleString("en-US");
-        reset();
-        firstNumber = `${result}`;
-        firstNumberFlag = true;
-        return;
-    }
     result = operate(firstNumber,operator,secondNumber);
     reset();
     firstNumber = `${result}`;
@@ -163,18 +138,6 @@ pi_btn.addEventListener("click" , () => {
     }
     pi_btn.disabled = true;
 });
-
-fact_btn.addEventListener("click", () => {
-    if ((!firstNumber || operator) && !secondNumber) {
-        return;
-    } else if (firstNumber && !operator) {
-        firstNumber = `${factorial(firstNumber)}`;
-    } else if (secondNumber) {
-        secondNumber = `${factorial(secondNumber)}`;
-    }
-    display.textContent += '!';
-    fact_btn.disabled = true;
-})
 percentage_btn.addEventListener('click', () => {
     if (firstNumber && !operator && !secondNumber) {
         operator = '%';
@@ -222,18 +185,9 @@ function divide(a,b) {
     return parseFloat((a/b).toFixed(3), 10);
 }
 
-function factorial(n) {
-    if (`${n}`.includes('.')) {
-        return "Not Int";
-    }
-    if (n in Factorial_memo) {
-        return Factorial_memo[n];
-    }
-    if (n <= 1) {
-        return 1;
-    }
-    Factorial_memo[n] = n * factorial(n-1);
-    return Factorial_memo[n];
+function precedence(op) {
+    if (op == '+' || op == '\u2212') return 1;
+    if (op == '\u00D7' || op == '\u00F7') return 2;
 }
 
 function operate(num1 ,operator, num2) {

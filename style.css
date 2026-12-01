@@ -60,3 +60,6 @@ body {
     background-color: turquoise;
     color: #000;
 }
+.space {
+    grid-column: 1 / -1;
+}
