@@ -4,6 +4,7 @@ let secondNumber = '';
 let result = 0;
 let equalClicked = false;
 let firstNumberFlag = false;
+let fractClicked = false;
 let commaSeperator = 0;
 let commaIndex = 3;
 const op_arr = [...document.querySelectorAll('.op')];
@@ -32,6 +33,10 @@ function reset() {
 
 for (let i in op_arr) {
     op_arr[i].addEventListener("click", () => {
+        if (fractClicked) {
+            clear_btn.dispatchEvent(clickEvent);
+            fractClicked = false;
+        }
         if (!firstNumber) return;
         if (pi_btn.disabled) {
             pi_btn.disabled = false;
@@ -73,9 +78,10 @@ for (let i in number_arr) {
             console.log("type an operator first");
             return;
         }
-        if (equalClicked) {
+        if (equalClicked || fractClicked) {
             clear_btn.dispatchEvent(clickEvent);
             equalClicked = false;
+            fractClicked = false;
         }
         if (!firstNumber && !secondNumber && !operator) display.textContent = '';
         if (!firstNumberFlag) {
@@ -112,6 +118,11 @@ equal_btn.addEventListener("click", () => {
 });
 
 dot_btn.addEventListener("click", () => {
+    if (equalClicked || fractClicked) {
+        clear_btn.dispatchEvent(clickEvent);
+        equalClicked = false;
+        equalClicked = false;
+    }
     if (!firstNumber) return;
     if (operator && !secondNumber) return;
     if (!operator && !firstNumber.includes('.')) {
@@ -182,6 +193,7 @@ fract_btn.addEventListener("click", () => {
         operator = '\u00F7';
         equal_btn.dispatchEvent(clickEvent);
     }
+    fractClicked = true;
 })
 
 function add(a,b) {
